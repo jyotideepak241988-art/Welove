@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/dev/**)",
+      "Bash(./gradlew :shared:transport:test --console=plain)",
+      "Bash(ffprobe *)",
+      "Bash(cd \"C:\\\\\\\\Users\\\\\\\\dhruv\\\\\\\\Downloads\\\\\\\\yt shorts\")",
+      "Bash(awk '{print $9, \"\\(\" $5 \"\\)\"}')",
+      "Bash(ls -lh \"C:\\\\\\\\Users\\\\\\\\dhruv\\\\\\\\Downloads\\\\\\\\yt shorts\")",
+      "Bash(grep -E '\\\\.\\(md|txt|py|bat\\)$')",
+      "Bash(awk '{printf \"%-40s %8s\\\\n\", $9, $5}')",
+      "Bash(python make_shorts_stable.py)",
+      "Bash(python shorts_generator.py)",
+      "Bash(ls -lh \"C:\\\\\\\\Users\\\\\\\\dhruv\\\\\\\\Downloads\\\\\\\\yt shorts\\\\\\\\shorts_output\")"
+    ]
+  },
+  "outputStyle": "Proactive"
+}

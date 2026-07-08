@@ -1,0 +1,48 @@
+{
+  "active": 4,
+  "name": "Transports & Reliability",
+  "description": "WiFiTransport full implementation (client + server, hardened), BLETransport skeleton (stubbed, isSupported=false), HeartbeatManager (5s interval, flag-based silence detection), AckManager (ACK-required types per §16, 800ms timeout, ≤2 retries), ReliableTransport (heartbeat + ACK + auto-reconnect, ACK packets filtered from app flow), sendWithAck(), reconnect hooks (3s per ProtocolConstants.RECONNECT_TIMEOUT_MS), unit tests for all three suites.",
+  "done_when": "All three test suites pass: :shared:transport:test (12 tests), :android:communication:testDebugUnitTest, :desktop:communication:test. BLE stub-only; Wi-Fi failure → Error, never LimitedControl.",
+  "status": "completed",
+  "in_scope": [
+    "shared/transport — HeartbeatManager, AckManager, ReliableTransport, sendWithAck(), reconnect hooks",
+    "android/communication — WiFiTransport hardening (INITIATOR), BleTransport stub, UsbTransport stub, unit tests",
+    "desktop/communication — WiFiTransport hardening (LISTENER), BleTransport stub, UsbTransport stub, unit tests",
+    "android/core — add :shared:crypto dependency (fixes CryptoModule KSP compile)",
+    "gradle/libs.versions.toml — security-crypto 1.0.0 → 1.1.0-alpha06 (fixes MasterKey unresolved reference)"
+  ],
+  "forbidden_in_this_milestone": [
+    "Real BLE GATT implementation",
+    "LimitedControl(BLE) state on Wi-Fi failure",
+    "Crypto algorithm changes",
+    "Packet schema changes",
+    "Media / Call / UI (Milestone 5+)"
+  ],
+  "next_milestone": 5,
+  "history": [
+    {
+      "milestone": 1,
+      "name": "Foundation",
+      "completed": "2026-07-01",
+      "summary": "Repository structure, Gradle multi-module build, protocol schemas, shared models, crypto interfaces"
+    },
+    {
+      "milestone": 2,
+      "name": "Pairing and Role Negotiation",
+      "completed": "2026-07-01",
+      "summary": "QR-code pairing, BLE discovery, Ed25519 auth, trusted device storage, ControlChannel (WebSocket), auto-reconnect, role negotiation, ROLE_STATE broadcast"
+    },
+    {
+      "milestone": 3,
+      "name": "Encryption Layer",
+      "completed": "2026-07-07",
+      "summary": "X25519 key exchange, HKDF-SHA256 session key derivation, AES-256-GCM packet encryption (96-bit random nonce), Ed25519 packet signatures, PacketValidator (plaintext-after-AUTH_SUCCESS enforcement), SecureChannel lifecycle (Idle/Handshaking/Active/Error), session key rotation on restart/30-min idle"
+    },
+    {
+      "milestone": 4,
+      "name": "Transports & Reliability",
+      "completed": "2026-07-07",
+      "summary": "HeartbeatManager, AckManager, ReliableTransport, sendWithAck(), reconnect hooks (3s), WiFiTransport hardened (client+server), BLETransport stub-only, all three test suites passing"
+    }
+  ]
+}
